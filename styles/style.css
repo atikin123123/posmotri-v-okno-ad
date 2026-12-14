@@ -9,16 +9,16 @@ html {
 }
 
 .page {
-  inline-size: 1200px;
-  block-size: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   margin: auto;
   color: #fff;
   font-family: 'Fira Sans Condensed', sans-serif;
   font-size: 18px;
   background-color: #1b1919;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  inline-size: 1200px;
+  block-size: 100%;
 }
 
 h1,
@@ -54,12 +54,12 @@ ol {
 
 .content {
   display: grid;
-  inline-size: 100%;
   grid-template-columns: 700px 1fr;
   grid-template-areas: "result details";
-  column-gap: 30px;
   align-items: start;
+  column-gap: 30px;
   padding: 24px;
+  inline-size: 100%;
 }
 
 .result {
@@ -69,15 +69,15 @@ ol {
 
 .result__video-container {
   position: relative;
+  margin-bottom: 16px;
   inline-size: 100%;
   block-size: 386px;
-  margin-bottom: 16px;
 }
 
 .result__video {
+  object-fit: cover;
   inline-size: 100%;
   block-size: 100%;
-  object-fit: cover;
 }
 
 .search-form {
@@ -92,21 +92,21 @@ ol {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  min-inline-size: 0;
+  margin: 0;
   border: 0;
   padding: 0;
-  margin: 0;
+  min-inline-size: 0;
 }
 
 .search-form__fieldset-title {
+  /* Убрал лишний отступ снизу, чтобы заголовок был ближе к линии */
+  margin-bottom: 5px;
+  color: #fff;
   font-family: 'Fira Sans Condensed', sans-serif;
   font-weight: 400;
   font-size: 18px;
   line-height: 1;
-  /* Убрал лишний отступ снизу, чтобы заголовок был ближе к линии */
-  margin-bottom: 5px;
   letter-spacing: 0.2px;
-  color: #fff;
 }
 
 .search-form__label {
@@ -124,37 +124,37 @@ ol {
 }
 
 .search-form__label-text {
+  color: #fff;
+  font-family: 'Fira Sans Condensed', sans-serif;
+  font-weight: 400;
   font-size: 14px;
   line-height: 1;
-  color: #fff;
-  font-weight: 400;
-  font-family: 'Fira Sans Condensed', sans-serif;
   user-select: none;
 }
 
 .search-form__textfield {
-  appearance: none;
-  -webkit-appearance: none;
-  border-left: 0;
-  border-right: 0;
   /* ИСПРАВЛЕНО: Теперь и верхняя, и нижняя границы белые */
   border-top: 1px solid #fff;
+  border-right: 0;
   border-bottom: 1px solid #fff;
-  background: transparent;
+  border-left: 0;
+  /* Добавил отступы сверху и снизу, чтобы текст не прилипал к линиям */
+  padding: 5px 0;
+  outline: none;
   color: #fff;
   font-family: 'Fira Sans Condensed', sans-serif;
   font-size: 18px;
   line-height: 1.2;
-  /* Добавил отступы сверху и снизу, чтобы текст не прилипал к линиям */
-  padding: 5px 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
   min-inline-size: 225px;
-  outline: none;
 }
 
 .search-form__textfield::placeholder {
   color: rgba(255, 255, 255, 0.7);
-  font-size: 18px;
   font-family: 'Fira Sans Condensed', sans-serif;
+  font-size: 18px;
 }
 
 .search-form__textfield:active,
@@ -164,8 +164,8 @@ ol {
 
 .search-form__checkbox-list {
   display: flex;
-  gap: 15px;
   align-items: center;
+  gap: 15px;
   padding-bottom: 2px;
 }
 
@@ -174,26 +174,26 @@ ol {
 }
 
 .search-form__pseudo-checkbox {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  border: 1px solid #fff;
+  background: transparent;
   inline-size: 19px;
   block-size: 19px;
-  border: 1px solid #fff;
-  display: inline-block;
-  position: relative;
-  flex: 0 0 auto;
-  background: transparent;
-  box-sizing: border-box;
 }
 
 .search-form__pseudo-checkbox::after {
   content: "";
   position: absolute;
+  display: none;
+  background: #fff;
+  transform: translate(-50%, -50%);
   inline-size: 15px;
   block-size: 15px;
   inset-inline-start: 50%;
   inset-block-start: 50%;
-  transform: translate(-50%, -50%);
-  background: #fff;
-  display: none;
 }
 
 .search-form__checkbox-list input[type="checkbox"]:checked + .search-form__pseudo-checkbox::after {
@@ -203,22 +203,22 @@ ol {
 .search-form__submit-button {
   flex: 0 0 auto;
   align-self: flex-end;
-  min-inline-size: 250px;
   width: fit-content;
   padding: 6px 0;
+  min-inline-size: 250px;
 }
 
 .button {
   border: 1px solid #fff;
-  background: transparent;
   color: #ffffff;
-  font-weight: 700;
   font-family: 'Oswald', sans-serif;
+  font-weight: 700;
   font-size: 16px;
-  text-transform: uppercase;
-  cursor: pointer;
   line-height: 1;
+  text-transform: uppercase;
+  background: transparent;
   transition: background .12s ease, color .12s ease;
+  cursor: pointer;
 }
 
 .button:focus {
@@ -246,20 +246,20 @@ ol {
 }
 
 .content__details {
-  grid-area: details;
   display: flex;
   flex-direction: column;
+  grid-area: details;
   justify-content: flex-start;
-  inline-size: 100%;
   gap: 26px;
+  inline-size: 100%;
 }
 
 .content__list-container {
   position: relative;
+  padding-right: 18px;
+  overflow-y: auto;
   inline-size: 100%;
   block-size: 298px;
-  overflow-y: auto;
-  padding-right: 18px;
 }
 
 .content__list {
@@ -269,15 +269,15 @@ ol {
 }
 
 .content__list-item {
-  min-inline-size: 0;
   box-sizing: border-box;
+  min-inline-size: 0;
 }
 
 .content__card-link {
   display: block;
-  text-decoration: none;
-  color: #ffffff;
   border-radius: 2px;
+  color: #ffffff;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -306,17 +306,17 @@ ol {
 .content__video-card {
   display: flex;
   flex-direction: row;
-  align-items: flex-start;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 10px;
 }
 
 .content__video-card-thumbnail {
-  inline-size: 194px;
-  block-size: 103px;
+  flex-shrink: 0;
   object-fit: cover;
   object-position: center;
-  flex-shrink: 0;
+  inline-size: 194px;
+  block-size: 103px;
 }
 
 .content__video-card-description-container {
@@ -328,56 +328,56 @@ ol {
 }
 
 .content__video-card-title {
+  display: block;
+  margin: 0 0 6px 0;
+  overflow: hidden;
+  color: #fff;
   font-family: 'Oswald', sans-serif;
   font-weight: 700;
   font-size: 30px;
-  text-transform: uppercase;
   line-height: 1;
-  margin: 0 0 6px 0;
-  overflow: hidden;
+  text-transform: uppercase;
   text-overflow: ellipsis;
   white-space: nowrap;
-  display: block;
-  color: #fff;
 }
   
 .content__video-card-description {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #fff;
   font-family: 'Fira Sans Condensed', sans-serif;
   font-weight: 400;
   font-size: 18px;
   line-height: 0.9;
-  color: #fff;
-  display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  overflow: hidden;
 }
 
 .title {
+  margin: 0;
   font-family: 'Oswald', sans-serif;
   font-weight: 700;
   font-size: 75px;
   line-height: 0.94;
   text-transform: uppercase;
-  margin: 0;
 }
 
 .title .content__accent {
+  margin-bottom: 0;
+  color: #545050;
   font-family: 'Oswald', sans-serif;
   font-weight: 700;
   font-size: 75px;
   line-height: 0.94;
-  color: #545050;
-  margin-bottom: 0;
   letter-spacing: 0.5px;
 }
 
 .visually-hidden {
   position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
+  inline-size: 1px;
+  block-size: 1px;
   clip-path: inset(50%);
   white-space: nowrap;
 }
